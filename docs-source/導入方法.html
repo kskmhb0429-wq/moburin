@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Golden note Research 導入方法</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+
+      body {
+        margin: 0;
+        color: #10243d;
+        background: #ffffff;
+        font-family: "Yu Gothic", "Yu Gothic UI", Meiryo, sans-serif;
+        line-height: 1.75;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid #e6edf5;
+      }
+
+      .logo {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        color: #f5c542;
+        background: #00a67e;
+        border-radius: 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 34px;
+        font-style: italic;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 25px;
+        line-height: 1.25;
+      }
+
+      .subtitle {
+        margin: 4px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      h2 {
+        margin: 26px 0 10px;
+        padding-left: 10px;
+        border-left: 4px solid #00a67e;
+        font-size: 18px;
+      }
+
+      ol,
+      ul {
+        padding-left: 1.45em;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: #eef5f2;
+        color: #006d56;
+        font-family: Consolas, "Yu Gothic UI", monospace;
+        font-size: 0.95em;
+      }
+
+      .note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid #cde8df;
+        border-radius: 8px;
+        background: #f5fffb;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">n</div>
+      <div>
+        <h1>Golden note Research 導入方法</h1>
+        <p class="subtitle">Chrome拡張機能の読み込み手順</p>
+      </div>
+    </header>
+
+    <main>
+      <h2>事前準備</h2>
+      <ul>
+        <li>Google Chromeを起動します。</li>
+        <li>デスクトップにある <code>Golden note Research（拡張機能）</code> フォルダを確認します。</li>
+        <li>noteの検索結果を取得するため、必要に応じてChromeで <code>note.com</code> にログインしておきます。</li>
+      </ul>
+
+      <h2>インストール手順</h2>
+      <ol>
+        <li>Chromeのアドレスバーに <code>chrome://extensions/</code> と入力して開きます。</li>
+        <li>右上の <strong>デベロッパーモード</strong> をオンにします。</li>
+        <li><strong>パッケージ化されていない拡張機能を読み込む</strong> をクリックします。</li>
+        <li>デスクトップの <code>Golden note Research（拡張機能）</code> フォルダを選択します。</li>
+        <li>拡張機能一覧に <strong>Golden note Research</strong> が表示されれば導入完了です。</li>
+      </ol>
+
+      <h2>更新する場合</h2>
+      <ol>
+        <li><code>chrome://extensions/</code> を開きます。</li>
+        <li><strong>Golden note Research</strong> のカードにある更新ボタン、またはページ上部の <strong>更新</strong> をクリックします。</li>
+        <li>うまく反映されない場合は、一度削除してから同じフォルダを読み込み直します。</li>
+      </ol>
+
+      <div class="note">
+        <strong>補足:</strong> Chromeウェブストア経由ではなく、ローカルフォルダから読み込む方式です。
+        フォルダ名や中のファイルを変更すると動かなくなる場合があります。
+      </div>
+    </main>
+  </body>
+</html>

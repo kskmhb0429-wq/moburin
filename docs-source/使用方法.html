@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Golden note Research 使用方法</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+
+      body {
+        margin: 0;
+        color: #10243d;
+        background: #ffffff;
+        font-family: "Yu Gothic", "Yu Gothic UI", Meiryo, sans-serif;
+        line-height: 1.75;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid #e6edf5;
+      }
+
+      .logo {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        color: #f5c542;
+        background: #00a67e;
+        border-radius: 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 34px;
+        font-style: italic;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 25px;
+        line-height: 1.25;
+      }
+
+      .subtitle {
+        margin: 4px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      h2 {
+        margin: 26px 0 10px;
+        padding-left: 10px;
+        border-left: 4px solid #00a67e;
+        font-size: 18px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 8px 10px;
+        border: 1px solid #dfe7f0;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        width: 26%;
+        background: #f5f8fb;
+      }
+
+      ol,
+      ul {
+        padding-left: 1.45em;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: #eef5f2;
+        color: #006d56;
+        font-family: Consolas, "Yu Gothic UI", monospace;
+        font-size: 0.95em;
+      }
+
+      .note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid #cde8df;
+        border-radius: 8px;
+        background: #f5fffb;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">n</div>
+      <div>
+        <h1>Golden note Research 使用方法</h1>
+        <p class="subtitle">note検索とExcel出力の操作手順</p>
+      </div>
+    </header>
+
+    <main>
+      <h2>起動方法</h2>
+      <ol>
+        <li>Chrome右上の拡張機能アイコンから <strong>Golden note Research</strong> を選びます。</li>
+        <li><strong>リサーチ画面を開く</strong> をクリックします。</li>
+        <li>新しいタブでリサーチ画面が開きます。</li>
+      </ol>
+
+      <h2>検索条件</h2>
+      <table>
+        <tr>
+          <th>検索キーワード</th>
+          <td>調べたいテーマを入力します。例: 恋愛、AI、note販売など。</td>
+        </tr>
+        <tr>
+          <th>取得件数</th>
+          <td>取得したい件数を入力します。初期値は30件です。</td>
+        </tr>
+        <tr>
+          <th>並び替え</th>
+          <td>スキ数、公開日、価格で並び替えできます。</td>
+        </tr>
+        <tr>
+          <th>価格</th>
+          <td>有料のみ、無料のみ、すべてから選びます。</td>
+        </tr>
+        <tr>
+          <th>金額で絞り込み</th>
+          <td>下限と上限を入力して価格帯を絞り込みます。未入力でも検索できます。</td>
+        </tr>
+        <tr>
+          <th>公開日で絞り込み</th>
+          <td>開始日と終了日を指定して、公開日の範囲で絞り込みます。未入力でも検索できます。</td>
+        </tr>
+      </table>
+
+      <h2>検索からExcel出力まで</h2>
+      <ol>
+        <li>検索条件を入力します。</li>
+        <li><strong>検索</strong> をクリックします。</li>
+        <li>結果一覧でタイトル、スキ数、価格、公開日、リンク、著者を確認します。</li>
+        <li>必要な結果が表示されたら <strong>Excel ダウンロード</strong> をクリックします。</li>
+        <li>ダウンロードされたExcelファイルを開きます。1行目には最初からフィルターが付いています。</li>
+      </ol>
+
+      <h2>うまく取得できない場合</h2>
+      <ul>
+        <li>Chromeで <code>note.com</code> を開き、ログインしてから再度検索してください。</li>
+        <li>検索キーワードを短くして試してください。</li>
+        <li>価格や日付の条件を空にして、条件をゆるめて確認してください。</li>
+      </ul>
+
+      <div class="note">
+        <strong>補足:</strong> 出力されるExcelには、タイトル、スキ数、有料/無料、価格、公開日、リンク、著者などが入ります。
+        Excel上でさらにフィルターや並び替えができます。
+      </div>
+    </main>
+  </body>
+</html>
