@@ -224,11 +224,6 @@ button {
   background: #f3f5f8;
 }
 
-.download-actions {
-  display: flex;
-  gap: 10px;
-}
-
 .summary-bar {
   display: flex;
   align-items: center;

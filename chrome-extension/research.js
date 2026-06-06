@@ -11,7 +11,6 @@ const resultsBody = document.querySelector("#resultsBody");
 const resultCount = document.querySelector("#resultCount");
 const maxLikes = document.querySelector("#maxLikes");
 const statusBox = document.querySelector("#status");
-const downloadButton = document.querySelector("#downloadButton");
 const xlsxButton = document.querySelector("#xlsxButton");
 const clearButton = document.querySelector("#clearButton");
 
@@ -21,11 +20,6 @@ let currentKeyword = "";
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   await search();
-});
-
-downloadButton.addEventListener("click", () => {
-  if (currentRows.length === 0) return;
-  downloadCsv(currentRows, currentKeyword);
 });
 
 xlsxButton.addEventListener("click", () => {
@@ -127,7 +121,6 @@ function setRows(rows) {
       `
     )
     .join("");
-  downloadButton.disabled = rows.length === 0;
   xlsxButton.disabled = rows.length === 0;
 }
 
@@ -155,47 +148,6 @@ function showStatus(message, isError = false) {
 
 function hideStatus() {
   statusBox.classList.remove("visible", "error");
-}
-
-function downloadCsv(rows, keyword) {
-  const headers = [
-    "タイトル",
-    "スキ数",
-    "有料/無料",
-    "価格",
-    "公開日",
-    "リンク",
-    "著者",
-    "著者ID",
-    "コメント数",
-    "説明",
-    "noteキー",
-    "アイキャッチ画像"
-  ];
-  const body = rows.map((row) => [
-    row.title,
-    row.likes,
-    row.paidStatus,
-    row.price,
-    row.publishedAt,
-    row.link,
-    row.author,
-    row.authorId,
-    row.comments,
-    row.description,
-    row.key,
-    row.eyecatch
-  ]);
-  const csv = [headers, ...body].map((line) => line.map(csvEscape).join(",")).join("\r\n");
-  const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `golden-note-research-${sanitizeFileName(keyword)}-${dateStamp()}.csv`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
 }
 
 function downloadXlsx(rows, keyword) {
@@ -417,11 +369,6 @@ function escapeXml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
-}
-
-function csvEscape(value) {
-  const text = String(value ?? "");
-  return `"${text.replaceAll('"', '""')}"`;
 }
 
 function escapeHtml(value) {
