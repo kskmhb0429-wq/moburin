@@ -1,4 +1,4 @@
-# ゴールデンnoteリサーチ Chrome拡張版
+# Golden note Research Chrome拡張版
 
 ## 読み込み方法
 
@@ -6,7 +6,7 @@
 2. 右上の「デベロッパーモード」をON
 3. 「パッケージ化されていない拡張機能を読み込む」をクリック
 4. この `chrome-extension` フォルダを選択
-5. 拡張機能アイコンから「ゴールデンnoteリサーチ」を開く
+5. 拡張機能アイコンから「Golden note Research」を開く
 
 ## できること
 

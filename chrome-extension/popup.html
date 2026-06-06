@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ゴールデンnoteリサーチ</title>
+    <title>Golden note Research</title>
     <style>
       body {
         width: 280px;
@@ -15,9 +15,27 @@
       }
 
       h1 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         margin: 0 0 12px;
         font-size: 16px;
         line-height: 1.4;
+      }
+
+      h1::before {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        content: "n";
+        color: #f5c542;
+        background: #00a67e;
+        border-radius: 7px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21px;
+        font-style: italic;
+        font-weight: 800;
       }
 
       button {
@@ -38,7 +56,7 @@
     </style>
   </head>
   <body>
-    <h1>ゴールデンnoteリサーチ</h1>
+    <h1>Golden note Research</h1>
     <button id="openResearch" type="button">リサーチ画面を開く</button>
     <script src="popup.js"></script>
   </body>
