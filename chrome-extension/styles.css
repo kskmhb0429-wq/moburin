@@ -19,7 +19,8 @@
 
 html,
 body {
-  width: 1120px;
+  width: auto;
+  min-width: 1280px;
   min-height: 720px;
   margin: 0;
   color: var(--text);
@@ -91,8 +92,8 @@ main {
 
 form {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) 96px 160px 120px 220px 278px 78px;
-  gap: 10px;
+  grid-template-columns: minmax(220px, 1fr) 96px 160px 120px 220px 320px 78px;
+  gap: 12px;
   align-items: end;
 }
 
@@ -143,8 +144,9 @@ form {
 }
 
 .date-range-inputs input {
-  padding: 0 10px;
-  font-size: 13px;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 14px;
 }
 
 input,
@@ -222,10 +224,16 @@ button {
   background: #f3f5f8;
 }
 
+.download-actions {
+  display: flex;
+  gap: 10px;
+}
+
 .summary-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin: 18px 0 10px;
 }
 

@@ -12,6 +12,7 @@ const resultCount = document.querySelector("#resultCount");
 const maxLikes = document.querySelector("#maxLikes");
 const statusBox = document.querySelector("#status");
 const downloadButton = document.querySelector("#downloadButton");
+const xlsxButton = document.querySelector("#xlsxButton");
 const clearButton = document.querySelector("#clearButton");
 
 let currentRows = [];
@@ -25,6 +26,11 @@ form.addEventListener("submit", async (event) => {
 downloadButton.addEventListener("click", () => {
   if (currentRows.length === 0) return;
   downloadCsv(currentRows, currentKeyword);
+});
+
+xlsxButton.addEventListener("click", () => {
+  if (currentRows.length === 0) return;
+  downloadXlsx(currentRows, currentKeyword);
 });
 
 clearButton.addEventListener("click", () => {
@@ -122,6 +128,7 @@ function setRows(rows) {
     )
     .join("");
   downloadButton.disabled = rows.length === 0;
+  xlsxButton.disabled = rows.length === 0;
 }
 
 function setSummary(count, likes) {
@@ -189,6 +196,227 @@ function downloadCsv(rows, keyword) {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+function downloadXlsx(rows, keyword) {
+  const headers = [
+    "タイトル",
+    "スキ数",
+    "有料/無料",
+    "価格",
+    "公開日",
+    "リンク",
+    "著者",
+    "著者ID",
+    "コメント数",
+    "説明",
+    "noteキー",
+    "アイキャッチ画像"
+  ];
+  const body = rows.map((row) => [
+    row.title,
+    Number(row.likes || 0),
+    row.paidStatus,
+    Number(row.price || 0),
+    row.publishedAt,
+    row.link,
+    row.author,
+    row.authorId,
+    Number(row.comments || 0),
+    row.description,
+    row.key,
+    row.eyecatch
+  ]);
+  const sheetRows = [headers, ...body];
+  const lastCell = `${columnName(headers.length)}${sheetRows.length}`;
+  const files = {
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="noteリサーチ" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="1"><font><sz val="11"/><name val="Yu Gothic"/></font></fonts>
+  <fills count="1"><fill><patternFill patternType="none"/></fill></fills>
+  <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`,
+    "xl/worksheets/sheet1.xml": createSheetXml(sheetRows, `A1:${lastCell}`)
+  };
+  const blob = new Blob([zipFiles(files)], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `golden-note-research-${sanitizeFileName(keyword)}-${dateStamp()}.xlsx`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function createSheetXml(rows, filterRef) {
+  const sheetData = rows
+    .map((row, rowIndex) => {
+      const rowNumber = rowIndex + 1;
+      const cells = row
+        .map((value, colIndex) => {
+          const ref = `${columnName(colIndex + 1)}${rowNumber}`;
+          if (typeof value === "number" && Number.isFinite(value)) {
+            return `<c r="${ref}"><v>${value}</v></c>`;
+          }
+          return `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(value)}</t></is></c>`;
+        })
+        .join("");
+      return `<row r="${rowNumber}">${cells}</row>`;
+    })
+    .join("");
+
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <dimension ref="${filterRef}"/>
+  <sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+  <cols>
+    <col min="1" max="1" width="48" customWidth="1"/>
+    <col min="2" max="4" width="12" customWidth="1"/>
+    <col min="5" max="5" width="14" customWidth="1"/>
+    <col min="6" max="6" width="44" customWidth="1"/>
+    <col min="7" max="8" width="20" customWidth="1"/>
+    <col min="9" max="9" width="12" customWidth="1"/>
+    <col min="10" max="12" width="36" customWidth="1"/>
+  </cols>
+  <sheetData>${sheetData}</sheetData>
+  <autoFilter ref="${filterRef}"/>
+</worksheet>`;
+}
+
+function zipFiles(files) {
+  const encoder = new TextEncoder();
+  const fileRecords = [];
+  const centralRecords = [];
+  let offset = 0;
+
+  Object.entries(files).forEach(([name, content]) => {
+    const nameBytes = encoder.encode(name);
+    const data = encoder.encode(content);
+    const crc = crc32(data);
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const localView = new DataView(localHeader.buffer);
+    localView.setUint32(0, 0x04034b50, true);
+    localView.setUint16(4, 20, true);
+    localView.setUint16(6, 0, true);
+    localView.setUint16(8, 0, true);
+    localView.setUint16(10, dosTime(), true);
+    localView.setUint16(12, dosDate(), true);
+    localView.setUint32(14, crc, true);
+    localView.setUint32(18, data.length, true);
+    localView.setUint32(22, data.length, true);
+    localView.setUint16(26, nameBytes.length, true);
+    localHeader.set(nameBytes, 30);
+    fileRecords.push(localHeader, data);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const centralView = new DataView(centralHeader.buffer);
+    centralView.setUint32(0, 0x02014b50, true);
+    centralView.setUint16(4, 20, true);
+    centralView.setUint16(6, 20, true);
+    centralView.setUint16(8, 0, true);
+    centralView.setUint16(10, 0, true);
+    centralView.setUint16(12, dosTime(), true);
+    centralView.setUint16(14, dosDate(), true);
+    centralView.setUint32(16, crc, true);
+    centralView.setUint32(20, data.length, true);
+    centralView.setUint32(24, data.length, true);
+    centralView.setUint16(28, nameBytes.length, true);
+    centralView.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+    centralRecords.push(centralHeader);
+    offset += localHeader.length + data.length;
+  });
+
+  const centralSize = centralRecords.reduce((sum, part) => sum + part.length, 0);
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  const fileCount = Object.keys(files).length;
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(8, fileCount, true);
+  endView.setUint16(10, fileCount, true);
+  endView.setUint32(12, centralSize, true);
+  endView.setUint32(16, offset, true);
+
+  const zip = new Uint8Array(offset + centralSize + end.length);
+  let cursor = 0;
+  [...fileRecords, ...centralRecords, end].forEach((part) => {
+    zip.set(part, cursor);
+    cursor += part.length;
+  });
+  return zip;
+}
+
+function crc32(bytes) {
+  let crc = -1;
+  for (const byte of bytes) {
+    crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 0xff];
+  }
+  return (crc ^ -1) >>> 0;
+}
+
+const crcTable = Array.from({ length: 256 }, (_, index) => {
+  let value = index;
+  for (let i = 0; i < 8; i += 1) {
+    value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+  }
+  return value >>> 0;
+});
+
+function dosTime() {
+  const now = new Date();
+  return (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+}
+
+function dosDate() {
+  const now = new Date();
+  return ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+}
+
+function columnName(index) {
+  let name = "";
+  let value = index;
+  while (value > 0) {
+    const remainder = (value - 1) % 26;
+    name = String.fromCharCode(65 + remainder) + name;
+    value = Math.floor((value - 1) / 26);
+  }
+  return name;
+}
+
+function escapeXml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
 function csvEscape(value) {
