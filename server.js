@@ -87,8 +87,15 @@ async function fetchNotes({ keyword, limit, price, sort }) {
     const response = await fetch(url, {
       headers: {
         accept: "application/json",
+        "accept-language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
+        origin: "https://note.com",
+        referer: `https://note.com/search?q=${encodeURIComponent(keyword)}&context=note&sort=${apiSort}`,
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "x-requested-with": "XMLHttpRequest",
         "user-agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
       }
     });
 
