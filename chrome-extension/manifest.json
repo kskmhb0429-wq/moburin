@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ゴールデンnoteリサーチ",
+  "description": "note記事を検索し、価格・公開日・スキ数で絞り込んでCSV出力します。",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "ゴールデンnoteリサーチ",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["downloads", "tabs"],
+  "host_permissions": ["https://note.com/*"]
+}
